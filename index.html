@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janaína Estética &amp; Beleza — Sistema PDV Integrado</title>
+  <!-- Fontes modernas e limpas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Input oculto para upload de logo do estúdio -->
+  <input type="file" id="logoFileInput" accept="image/*" class="hidden" aria-label="Selecionar imagem da logo" />
+
+  <!-- Estrutura Principal PDV-First -->
+  <div id="appShell" class="pos-shell">
+    <!-- Barra Lateral Esbelta (Rail) fiel à imagem de referência -->
+    <aside class="pos-rail" aria-label="Navegação rápida">
+      <button type="button" id="railLogoBtn" class="rail-logo" title="Clique para alterar a logo da loja">
+        <span id="railLogoFallback">✿</span>
+        <img id="railLogoImg" class="hidden" alt="Logo Janaína Estética" />
+      </button>
+
+      <nav class="rail-nav">
+        <button type="button" class="rail-btn active" data-route="pdv" title="PDV — Caixa Principal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+        <button type="button" class="rail-btn" data-route="agenda" title="OUR SCHEDULE — Agenda Completa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </button>
+        <button type="button" class="rail-btn" data-route="clientes" title="CLIENT PORTFOLIO — Clientes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </button>
+        <button type="button" class="rail-btn" data-route="comissoes" title="Comissões">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-6 0c0 3 6 2 6 5a3 3 0 0 1-6 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+        </button>
+        <button type="button" class="rail-btn" data-route="caixa" title="Fluxo de Caixa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        </button>
+      </nav>
+
+      <!-- Único ícone de Engrenagem para abrir todas as opções administrativas -->
+      <div class="rail-bottom">
+        <button type="button" id="gearMenuBtn" class="rail-btn rail-gear" title="Menu Administrativo (⚙️)" aria-label="Abrir menu administrativo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Área Central Dinâmica (PDV Principal ou Módulo Selecionado) -->
+    <main id="mainWorkspace" class="pos-main"></main>
+
+    <!-- Painel Direito Fixo do Caixa (Comanda / Checkout do PDV) -->
+    <aside id="posCheckoutPanel" class="pos-checkout" aria-label="Atendimento e Checkout PDV"></aside>
+  </div>
+
+  <!-- Drawer Administrativo da Engrenagem (⚙️) -->
+  <div id="gearDrawerBackdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Menu Administrativo">
+    <div class="gear-drawer">
+      <div class="gear-drawer-header">
+        <div>
+          <span class="badge-gold">CENTRAL INTEGRADA</span>
+          <h3 id="drawerSalonTitle">Janaína Estética &amp; Beleza</h3>
+        </div>
+        <button type="button" id="closeGearDrawerBtn" class="icon-btn" aria-label="Fechar menu">✕</button>
+      </div>
+      <div class="gear-drawer-body">
+        <button type="button" class="gear-link active" data-route="pdv"><span>00</span> <strong>PDV — Caixa Principal</strong></button>
+        <button type="button" class="gear-link" data-route="inicio"><span>01</span> Início</button>
+        <button type="button" class="gear-link" data-route="agenda"><span>02</span> Agenda (OUR SCHEDULE)</button>
+        <button type="button" class="gear-link" data-route="clientes"><span>03</span> Clientes (CLIENT PORTFOLIO)</button>
+        <button type="button" class="gear-link" data-route="profissionais"><span>04</span> Profissionais</button>
+        <button type="button" class="gear-link" data-route="servicos"><span>05</span> Serviços (OUR SERVICES)</button>
+        <button type="button" class="gear-link" data-route="atendimento"><span>06</span> Registrar Atendimento</button>
+        <button type="button" class="gear-link" data-route="comissoes"><span>07</span> Comissões</button>
+        <button type="button" class="gear-link" data-route="caixa"><span>08</span> Fluxo de Caixa</button>
+        <button type="button" class="gear-link" data-route="produtos"><span>09</span> Produtos / OUR SERVICES</button>
+        <button type="button" class="gear-link" data-route="estoque"><span>10</span> Estoque</button>
+        <button type="button" class="gear-link" data-route="relatorios"><span>11</span> Relatórios</button>
+        <button type="button" class="gear-link" data-route="configuracoes"><span>12</span> Configurações</button>
+        <button type="button" class="gear-link" data-route="como-usar"><span>13</span> Como Usar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificações Toast -->
+  <div id="feedbackBanner" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modal Padrão -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalCard" class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Janela</h3>
+        <button id="modalCloseBtn" class="icon-btn" type="button" aria-label="Fechar janela">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação -->
+  <div id="confirmBackdrop" class="modal-backdrop confirm-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirmar ação</h3>
+        <button id="confirmCloseBtn" class="icon-btn" type="button" aria-label="Fechar confirmação">✕</button>
+      </div>
+      <div id="confirmMessage" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="confirmCancelBtn" class="btn btn-secondary" type="button">Cancelar</button>
+        <button id="confirmOkBtn" class="btn btn-primary" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
